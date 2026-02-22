@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow:hidden;
+}
+
+/* start screen */
+#start{
+position:fixed;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:#ff6b81;
+color:white;
+z-index:10;
+}
+
+#start button{
+padding:15px 40px;
+border:none;
+border-radius:30px;
+font-size:20px;
+cursor:pointer;
+}
+
+/* slider */
+.container{
+display:flex;
+width:800%;
+height:100vh;
+transition:0.6s;
+}
+
+.page{
+width:100vw;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:20px;
+max-width:350px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.nextBtn{
+margin-top:15px;
+padding:10px 25px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* hearts */
+.heart{
+position:absolute;
+top:-20px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-20px)}
+100%{transform:translateY(100vh)}
+}
+
+/* photos */
+.photos img{
+width:140px;
+border-radius:12px;
+display:none;
+margin:6px;
+opacity:0;
+transition:0.6s;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="WhatsApp Audio 2026-02-22 at 9.13.27 PM.ogg" type="audio/ogg">
+</audio>
+
+<div id="start">
+<h1>Tap to open our story ❤️</h1>
+<button onclick="start()">Start</button>
+</div>
+
+<div class="container" id="slider">
+
+<!-- 1 -->
+<div class="page">
+<div class="box">
+<h2>Our Future Together</h2>
+<p id="t1"></p>
+<button class="nextBtn" onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="page">
+<div class="box">
+<h2>How it all started</h2>
+<p id="t2"></p>
+<button class="nextBtn" onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="page">
+<div class="box">
+<h2>How it's going</h2>
+<p id="t3"></p>
+<button class="nextBtn" onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="page">
+<div class="box">
+<h2>I Promise You</h2>
+<p id="t4"></p>
+<button class="nextBtn" onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="page">
+<div class="box">
+<h2>You & Me ❤️</h2>
+
+<div class="photos">
+<img src="WhatsApp Image 2026-02-22 at 8.03.04 PM.jpeg" id="p1">
+<img src="WhatsApp Image 2026-02-22 at 6.36.27 PM (4).jpeg" id="p2">
+<img src="WhatsApp Image 2026-02-22 at 8.05.27 PM.jpeg" id="p3">
+<img src="WhatsApp Image 2026-02-22 at 6.36.27 PM (3).jpeg" id="p4">
+</div>
+
+<button class="nextBtn" onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="page">
+<div class="box">
+<h2>A Special Message</h2>
+<button onclick="showMessage()">Tap Here</button>
+<p id="special"></p>
+<button class="nextBtn" onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="page">
+<div class="box">
+<h2>Forever</h2>
+<p id="t7"></p>
+<button class="nextBtn" onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="page">
+<div class="box">
+<h2>Thank You ❤️</h2>
+<p id="t8"></p>
+</div>
+</div>
+
+</div>
+
+<script>
+
+let page=0;
+const slider=document.getElementById("slider");
+
+/* START */
+function start(){
+document.getElementById("start").style.display="none";
+
+let music = document.getElementById("music");
+music.play();
+
+hearts();
+typing();
+}
+
+/* NEXT PAGE */
+function next(){
+page++;
+slider.style.transform=`translateX(-${page*100}vw)`;
+
+/* page 5 open hone par photos start */
+if(page===4){
+photos();
+}
+}
+
+/* HEARTS */
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+}
+
+/* TYPEWRITER */
+function type(text,id){
+let i=0;
+function run(){
+if(i<text.length){
+document.getElementById(id).innerHTML+=text[i];
+i++;
+setTimeout(run,40);
+}
+}
+run();
+}
+
+function typing(){
+type("A little glimpse of the life we're creating together.", "t1");
+
+setTimeout(()=>{
+type("It all began with a simple hello that changed everything. From random chats to endless laughter, our story found its start.", "t2");
+},2000);
+
+setTimeout(()=>{
+type("We do fight sometimes, get angry, and stop talking for a while. But we always find our way back.", "t3");
+},4000);
+
+setTimeout(()=>{
+type("I'll always listen to your heart. I'll always choose you every single day.", "t4");
+},6000);
+
+setTimeout(()=>{
+type("Every moment with you feels like a small piece of forever.", "t7");
+},8000);
+
+setTimeout(()=>{
+type("Thank you for everything. You make every moment special.", "t8");
+},10000);
+}
+
+/* PHOTOS ONE BY ONE */
+function photos(){
+
+const images=["p1","p2","p3","p4"];
+let i=0;
+
+function showNext(){
+if(i<images.length){
+
+let img=document.getElementById(images[i]);
+img.style.display="block";
+
+setTimeout(()=>{
+img.style.opacity="1";
+},100);
+
+i++;
+setTimeout(showNext,1800);
+}
+}
+
+showNext();
+}
+
+/* SPECIAL MESSAGE */
+function showMessage(){
+document.getElementById("special").innerText="You are my favorite person ❤️";
+}
+
+</script>
+
+</body>
+</html>
